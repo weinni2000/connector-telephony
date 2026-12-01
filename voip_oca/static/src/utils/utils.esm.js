@@ -47,3 +47,19 @@ export function durationStr(duration) {
     }
     return _t("%(minutes)s min %(seconds)s sec", {minutes, seconds});
 }
+
+/**
+ * Bind a `t-model` to a property of a reactive object (e.g. a service).
+ * Owl 3 expects a function returning the value, with a `set` method.
+ *
+ * @param {Object} target
+ * @param {String} key
+ * @returns {Function}
+ */
+export function propertyModel(target, key) {
+    const model = () => target[key];
+    model.set = (value) => {
+        target[key] = value;
+    };
+    return model;
+}
